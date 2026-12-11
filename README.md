@@ -83,8 +83,8 @@ CFD/
 
 | Member | Main responsibility |
 |---|---|
-| Marc Kamdem | AI-based segmentation and geometric analysis |
-| Hussein Youssef | CFD simulation and ANSYS Fluent |
+| Marc Kamdem | AI-based segmentation and geometric analysis(Mesh sensitivity ANSYS Fluent)|
+| Hussein Youssef | CFD simulation |
 
 ## 9. Data confidentiality and limitations
 
