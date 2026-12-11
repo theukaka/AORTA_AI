@@ -69,9 +69,8 @@ CFD/
 │   ├── coarse/
 │   ├── medium/
 │   └── fine/
-├── simulations/
-│   ├── steady_state/
-│   └── transient/
+├── simulation_files/
+│  
 ├── results/
 │   ├── convergence/
 │   └── hemodynamic_biomarkers/
