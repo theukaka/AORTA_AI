@@ -88,4 +88,4 @@ CFD/
 
 ## 9. Data confidentiality and limitations
 
-This repository is intended for academic research. Patient CT images, identifiable medical data and restricted patient-derived files must not be uploaded without appropriate authorization. The current CFD results are preliminary and are not intended for clinical decision-making. Fine-mesh volume and surface measurements are not reported because they have not been finalized.
+This repository is intended for academic research. The dataset used in this study is obtained from https://doi.org/10.1016/j.dib.2022.107801
