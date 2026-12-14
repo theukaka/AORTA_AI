@@ -78,13 +78,7 @@ CFD/
 └── documentation/
 ```
 
-## 8. Project team
 
-| Member | Main responsibility |
-|---|---|
-| Marc Kamdem | AI-based segmentation and geometric analysis(Mesh sensitivity ANSYS Fluent)|
-| Hussein Youssef | CFD simulation |
-
-## 9. Data confidentiality and limitations
+## 8. Data confidentiality and limitations
 
 This repository is intended for academic research. The dataset used in this study is obtained from https://doi.org/10.1016/j.dib.2022.107801
