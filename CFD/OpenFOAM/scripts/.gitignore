@@ -1,0 +1,7 @@
+# Created when the scripts are run
+case/
+frames/
+pulse_view/
+results/
+results_pulse/
+__pycache__/

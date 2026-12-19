@@ -1,0 +1,28 @@
+{
+ "final iteration": 3000,
+ "converged (OpenFOAM criteria p<1e-6, U<1e-7)": false,
+ "results": {
+  "iteration": 3000,
+  "inlet mass flow (kg/s)": 0.20470069572598754,
+  "outlet mass flow (kg/s)": 0.20470073094458344,
+  "inlet pressure (Pa)": 400.23173089263577,
+  "mean WSS (Pa)": 2.0710151761948477,
+  "max WSS (Pa)": 31.893683360871826,
+  "min WSS (Pa)": 0.0030319302147471276,
+  "momentum balance error (% of wall shear force)": 0.5945683162365842
+ },
+ "report": {
+  "inlet mass flow (kg/s)": 0.204701,
+  "inlet pressure (Pa)": 397.244,
+  "mean WSS (Pa)": 2.14677,
+  "max WSS (Pa)": 31.6969,
+  "min WSS (Pa)": 0.000707
+ },
+ "difference vs report (%)": {
+  "inlet mass flow (kg/s)": -0.0001486431490115529,
+  "inlet pressure (Pa)": 0.7521147940902162,
+  "mean WSS (Pa)": -3.5287815557862467,
+  "max WSS (Pa)": 0.6208284118378345,
+  "min WSS (Pa)": 328.8444433871467
+ }
+}
