@@ -10,6 +10,8 @@
 | Time-step check | Finished: averages change by less than 0.5% with half the time step |
 | Geometric uncertainty, expert and AI segmentations | Finished: the AI outline is 7% wider and gives 21% less TAWSS |
 
+**Final report:** [Aortic_CFD_Final_Report_EN.pdf](../documentation/Aortic_CFD_Final_Report_EN.pdf)
+
 **To confirm:** the study model is 1 mm smaller all round than the expert segmentation it comes from ([section 6](#6-geometric-uncertainty-expert-and-ai-segmentations)).
 
 ## 1. Steady flow: comparison with ANSYS Fluent

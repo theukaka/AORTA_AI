@@ -57,7 +57,7 @@ The coarse mesh will not be pursued. The fine mesh (4 mm) has been selected as t
 - [x] Assess time-step sensitivity and periodic convergence. ([with OpenFOAM](CFD/OpenFOAM/README.md#4-time-step-and-periodicity-check))
 - [x] Extract WSS, TAWSS and OSI. ([with OpenFOAM](CFD/OpenFOAM/README.md#3-pulsatile-flow-published-waveform))
 - [x] Investigate geometric uncertainty and its impact on biomarkers. ([with OpenFOAM](CFD/OpenFOAM/README.md#6-geometric-uncertainty-expert-and-ai-segmentations))
-- [ ] Finalize technical documentation.
+- [x] Finalize technical documentation. ([final report, OpenFOAM](CFD/documentation/Aortic_CFD_Final_Report_EN.pdf))
 
 ## 7. Proposed directory structure
 
