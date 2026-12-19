@@ -199,6 +199,31 @@ The study model was rebuilt with the new steps and run with the steady flow of s
 - One patient, one AI tool and one expert outline were compared. The result shows how sensitive the biomarkers are, not the typical error of AI segmentation.
 - Both runs had stable averages: the 2nd and 3rd heartbeats agree within 0.9% of the peak. The time step was not checked again on these meshes.
 
+### Suggestions to improve the AI segmentation
+
+> **Not tested yet.** These are suggestions for future work.
+
+**Goal:** a Dice score of about 0.97 (now 0.92), with a mean diameter error below 2% (now 7%).
+
+A score of exactly 1 is not realistic. On this scan, an outline that is wrong by only half a pixel (0.36 mm) all round would score about 0.98. The diameter goal matters as much as the score: a 2% error on the diameter changes wall shear stress by about 6%, against 21% now.
+
+The AI finds the aorta well, but draws the wall about 0.8 mm too far out almost everywhere. An error this regular can be corrected. One possible cause is that TotalSegmentator works on 1.5 mm voxels, while the scan has 0.71 mm pixels.
+
+| Step | Suggestion | What it needs |
+|---|---|---|
+| 1 | **Correct the edge with the scan.** The blood is bright on the CT, so the AI outline can be moved to where the brightness drops. | A short script and a laptop |
+| 2 | **Shrink the AI outline by a fixed distance,** about 0.8 mm on this patient. | Other patients, to check that the distance is the same for them |
+| 3 | **Train the AI on reference outlines** with nnU-Net, at the full resolution of the scan. The AVT collection has 56 aortas with reference outlines. | A strong graphics card and more time |
+| 4 | **Use scans with thinner slices.** The slices of this scan are 3 mm apart. | Other scans |
+
+Step 1 is the easiest to try first. Step 3 is the most likely to reach the goal.
+
+**How to check the improvement**
+
+- Use some patients to adjust the method and different ones to test it. Adjusting and testing on the same patient would give a score that looks good but proves nothing.
+- Report the diameter error, the distance between the walls and the change in TAWSS, not only the Dice score.
+- Compare outlines made by two experts on the same scan. Their agreement is the best score that can be expected from an AI. The AVT reference outlines are themselves described by their authors as semi-automatic ([Radl et al., 2022](https://doi.org/10.1016/j.dib.2022.107801)).
+
 ## 7. Settings used
 
 Read back from the case files of the runs in sections 1 to 4. The runs of section 6 use the pulsatile settings with their own meshes; their highest Courant number was 3.5.
