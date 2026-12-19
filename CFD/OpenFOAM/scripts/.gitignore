@@ -5,3 +5,5 @@ pulse_view/
 results/
 results_pulse/
 __pycache__/
+pulse_view_*/
+results_*/

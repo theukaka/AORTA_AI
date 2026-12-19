@@ -1,0 +1,69 @@
+{
+ "reference A": "Simplified waveform (first run)",
+ "B": "Published waveform",
+ "A": {
+  "peak inlet flow (mL/s)": 349.0658503999984,
+  "mean inlet flow (mL/s)": 83.25716505611362,
+  "max inlet pressure (Pa)": 2444.647790110954,
+  "min inlet pressure (Pa)": -2426.3682410017204,
+  "peak area-mean WSS (Pa)": 4.751275686620561,
+  "max WSS anywhere (Pa)": 96.11954738422386,
+  "whole wall: mean TAWSS (Pa)": 1.551413040136099,
+  "whole wall: mean OSI": 0.18903019902481216,
+  "whole wall: area with TAWSS < 0.4 Pa (%)": 6.499763552600816,
+  "whole wall: area with OSI > 0.2 (%)": 40.6826713361964,
+  "inlet third: mean TAWSS (Pa)": 1.334323541103769,
+  "inlet third: mean OSI": 0.18981590814344768,
+  "inlet third: area with TAWSS < 0.4 Pa (%)": 9.79426081358616,
+  "inlet third: area with OSI > 0.2 (%)": 42.1289847754809,
+  "middle third: mean TAWSS (Pa)": 1.8297403547129343,
+  "middle third: mean OSI": 0.19748185848570818,
+  "middle third: area with TAWSS < 0.4 Pa (%)": 0.0,
+  "middle third: area with OSI > 0.2 (%)": 39.67790098257661,
+  "outlet third: mean TAWSS (Pa)": 2.0836927771605653,
+  "outlet third: mean OSI": 0.18047638122785012,
+  "outlet third: area with TAWSS < 0.4 Pa (%)": 0.016624942677125023,
+  "outlet third: area with OSI > 0.2 (%)": 36.541257174106796
+ },
+ "B values": {
+  "peak inlet flow (mL/s)": 499.92201505999134,
+  "mean inlet flow (mL/s)": 83.3333333332218,
+  "min inlet flow (mL/s)": -46.74850466900026,
+  "max inlet pressure (Pa)": 4351.601695963589,
+  "min inlet pressure (Pa)": -3253.5819914708013,
+  "peak area-mean WSS (Pa)": 8.036235606941563,
+  "max WSS anywhere (Pa)": 152.90649481919203,
+  "whole wall: mean TAWSS (Pa)": 1.963034688150317,
+  "whole wall: mean OSI": 0.20557948339056373,
+  "whole wall: area with TAWSS < 0.4 Pa (%)": 0.5340536601616902,
+  "whole wall: area with OSI > 0.2 (%)": 48.41985279221459,
+  "inlet third: mean TAWSS (Pa)": 1.7061101181816085,
+  "inlet third: mean OSI": 0.2089990217917169,
+  "inlet third: area with TAWSS < 0.4 Pa (%)": 0.8045360681196931,
+  "inlet third: area with OSI > 0.2 (%)": 50.00498161146062,
+  "middle third: mean TAWSS (Pa)": 2.326845919353439,
+  "middle third: mean OSI": 0.20690329455322204,
+  "middle third: area with TAWSS < 0.4 Pa (%)": 0.0,
+  "middle third: area with OSI > 0.2 (%)": 49.81183899546235,
+  "outlet third: mean TAWSS (Pa)": 2.5688753281860754,
+  "outlet third: mean OSI": 0.19319593709286786,
+  "outlet third: area with TAWSS < 0.4 Pa (%)": 0.002070388026588112,
+  "outlet third: area with OSI > 0.2 (%)": 42.134123352370054
+ },
+ "face by face": {
+  "TAWSS": {
+   "mean |difference|": 0.4118530326534635,
+   "mean |difference|, % of reference mean": 26.54696215634061,
+   "95% of the wall differs by less than": 0.8599562558531315,
+   "correlation": 0.9888426049760316
+  },
+  "OSI": {
+   "mean |difference|": 0.03585597471694398,
+   "mean |difference|, % of reference mean": 18.968384364996368,
+   "95% of the wall differs by less than": 0.0985085431488783,
+   "correlation": 0.9045986527432736
+  },
+  "wall on the other side of the TAWSS 0.4 limit (%)": 5.976620931271093,
+  "wall on the other side of the OSI 0.2 limit (%)": 13.245941356376006
+ }
+}

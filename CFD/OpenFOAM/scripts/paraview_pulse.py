@@ -7,6 +7,7 @@ Loads three views of the same data; tick the eye icons in the Pipeline Browser:
   - "Speed slice"    blood speed on the x = 10 mm plane, animates with Play (hidden)
 
 GUI:        run from the openfoam_run folder:  paraview --script=paraview_pulse.py
+            (environment variable PULSE_VIEW picks another view folder; default pulse_view)
 Screenshot: pvpython paraview_pulse.py --screenshot results_pulse/paraview_tawss.png
 """
 import os
@@ -14,7 +15,7 @@ import sys
 
 from paraview.simple import *
 
-CASE = os.path.abspath(os.path.join("pulse_view", "pulse.foam"))
+CASE = os.path.abspath(os.path.join(os.environ.get("PULSE_VIEW", "pulse_view"), "pulse.foam"))
 
 
 def reader(name, regions, arrays):

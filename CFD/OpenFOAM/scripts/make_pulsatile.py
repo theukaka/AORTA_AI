@@ -1,47 +1,37 @@
 """Write the OpenFOAM settings for the 4 mm transient pulsatile case.
 
-  python3 make_pulsatile.py <case folder> [write interval in s]
+  python3 make_pulsatile.py <case folder> [write interval s] [waveform] [time step s]
 
 Same physics as the steady case (laminar, Newtonian blood rho 1060, mu 0.0035,
 0 Pa outlet, rigid no-slip wall, plug inflow normal to the inlet), but the inlet flow
 rate follows a cardiac cycle and pimpleFoam marches in time.
-
-Inflow waveform (idealised, change WAVEFORM below or replace constant/inflow):
-  heart rate 75 bpm (period 0.8 s), half-sine systolic ejection lasting 0.3 s,
-  no flow in diastole, cycle-mean flow = cardiac output 5.0 L/min.
-  -> peak flow 349 mL/s, peak plug velocity 0.36 m/s at the inlet, 1.19 m/s at the outlet.
+Waveforms ("half-sine" or "stevens", with sources) are defined in waveform.py.
 The whole cardiac output leaves through the single outlet, because the model has no
 side branches.
 """
 
-import math
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from waveform import PERIOD, WAVES  # noqa: E402
+
 RHO, MU = 1060.0, 0.0035
 CORES = 8
-PERIOD, T_SYS, CO_L_MIN = 0.8, 0.3, 5.0
-Q_MEAN = CO_L_MIN / 1000 / 60                      # m3/s
-Q_PEAK = Q_MEAN * PERIOD / (T_SYS * 2 / math.pi)   # mean of a half-sine over the period
-
-
-def waveform(t):
-    """Inlet volumetric flow rate (m3/s) at time t within one cycle."""
-    t = t % PERIOD
-    return Q_PEAK * math.sin(math.pi * t / T_SYS) if t < T_SYS else 0.0
 
 
 def foam(cls, obj, body):
     return f"FoamFile\n{{\n    version 2.0;\n    format ascii;\n    class {cls};\n    object {obj};\n}}\n\n{body}\n"
 
 
-def main(case, write_interval="0.1"):
+def main(case, write_interval="0.1", wave="half-sine", dt="0.0005"):
+    waveform, _, source = WAVES[wave]
     for stale in Path(case, "0").glob("*"):
         stale.unlink()
-    n = 160
+    n = 800
     table = "\n".join(f"    ({PERIOD * i / n:.6f} {waveform(PERIOD * i / n):.10e})" for i in range(n + 1))
     files = {}
-    files["constant/inflow"] = f"// t (s)  inlet volumetric flow rate (m3/s); repeats every {PERIOD} s\n(\n{table}\n)\n"
+    files["constant/inflow"] = f"// {source}\n// t (s)  inlet volumetric flow rate (m3/s); repeats every {PERIOD} s\n(\n{table}\n)\n"
     files["0/U"] = foam("volVectorField", "U", """
 dimensions      [0 1 -1 0 0 0 0];
 internalField   uniform (0 0 0);
@@ -107,10 +97,10 @@ startFrom       latestTime;
 startTime       0;
 stopAt          endTime;
 endTime         2.4;
-deltaT          0.0005;
+deltaT          {dt};
 adjustTimeStep  no;
 maxCo           1;
-maxDeltaT       0.0005;
+maxDeltaT       {dt};
 writeControl    adjustableRunTime;
 writeInterval   {write_interval};
 purgeWrite      0;
@@ -123,8 +113,9 @@ runTimeModifiable true;""")
         path = Path(case) / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text)
-    print(f"case written to {case}: peak flow {Q_PEAK * 1e6:.1f} mL/s, mean {Q_MEAN * 1e6:.1f} mL/s")
+    Path(case, "waveform").write_text(wave)
+    print(f"case written to {case}: {wave}, dt {dt} s; {source}")
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:5])

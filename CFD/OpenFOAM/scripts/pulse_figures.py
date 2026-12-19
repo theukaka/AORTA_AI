@@ -4,7 +4,7 @@
 # ///
 """Figures from pulse_results.py output.
 
-  uv run --system-certs pulse_figures.py <pulse results folder>
+  uv run --system-certs pulse_figures.py <pulse results folder> [cap of the peak WSS map, Pa = 10]
 """
 
 import csv
@@ -55,7 +55,7 @@ def wall_map(b, values, out, name, label, norm=None, vmin=None, vmax=None, cmap=
         ax.set_title(panel, color=INK, loc="left")
     fig.colorbar(sc, ax=axes, shrink=0.8, extend=extend).set_label(label)
     fig.suptitle(title or f"{label.split(' (')[0]}, last cardiac cycle, 4 mm mesh, OpenFOAM", color=INK, x=0.02, ha="left")
-    fig.savefig(out / name, dpi=160)
+    fig.savefig(out / name, dpi=160, bbox_inches="tight")
     plt.close(fig)
 
 
@@ -76,18 +76,18 @@ def velocity_plane(b, out, x0=0.010, half=0.0015):
     plt.close(fig)
 
 
-def main(folder):
+def main(folder, cap=10):
     out = Path(folder)
     b = np.load(out / "biomarkers.npz")
     history(out)
     wall_map(b, b["tawss"], out, "tawss.png", "TAWSS (Pa), scale capped at 5 Pa", vmin=0, vmax=5, extend="max")
     wall_map(b, b["osi"], out, "osi.png", "OSI (0 = one direction, 0.5 = fully oscillating)", vmin=0, vmax=0.5, cmap="magma")
     wall_map(b, b["rrt"], out, "rrt.png", "RRT (1/Pa), log scale", norm=LogNorm(0.1, 100), cmap="plasma", extend="both")
-    wall_map(b, b["peak_wss"], out, "peak_systole_wss.png", "WSS at peak systole (Pa), scale capped at 10 Pa",
-             vmin=0, vmax=10, extend="max")
+    wall_map(b, b["peak_wss"], out, "peak_systole_wss.png", f"WSS at peak systole (Pa), scale capped at {cap:g} Pa",
+             vmin=0, vmax=cap, extend="max")
     velocity_plane(b, out)
     print("figures written to", out)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], *(float(x) for x in sys.argv[2:3]))

@@ -24,6 +24,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import results as R  # noqa: E402
+from waveform import WAVES  # noqa: E402
 
 RHO, MU = R.RHO, R.MU
 PERIOD, N_CYCLES = 0.8, 3
@@ -93,7 +94,9 @@ def main(case, out, view=None):
                     if re.fullmatch(r"\d+(\.\d+)?", d.name) and float(d.name) > 0), key=float)
     start3 = PERIOD * (N_CYCLES - 1)
     history, taus, last_times = [], [], []
-    peak_t = start3 + 0.15
+    wave = Path(case, "waveform").read_text().strip() if Path(case, "waveform").exists() else "half-sine"
+    peak_t = start3 + WAVES[wave][1]
+    dt = float(re.search(r"^deltaT\s+([\d.e-]+);", Path(case, "system", "controlDict").read_text(), re.M)[1])
     peak = None
     for t in times:
         q, tau, U, p = wall_tau(case, t, mesh, geo)
@@ -112,8 +115,10 @@ def main(case, out, view=None):
     # periodicity: same phase in each cycle
     by_t = {round(h["time (s)"], 4): h for h in history}
     rows = []
-    for k in range(1, 9):
-        ph = round(0.1 * k, 4)
+    for k in range(1, 17):
+        ph = round(0.05 * k, 4)
+        if any(round(ph + c * PERIOD, 4) not in by_t for c in range(N_CYCLES)):
+            continue
         row = {"phase (s)": ph}
         for c in range(N_CYCLES):
             h = by_t.get(round(ph + c * PERIOD, 4))
@@ -165,8 +170,8 @@ def main(case, out, view=None):
         }
     hist3 = [h for h in history if h["time (s)"] > start3 + 1e-9]
     summary = {
-        "waveform": "half-sine systole 0.3 s, period 0.8 s (75 bpm), mean 83.3 mL/s (5 L/min), peak 349 mL/s",
-        "time step (s)": 0.0005,
+        "waveform": f"{wave}: {WAVES[wave][2]}; period 0.8 s (75 bpm), mean 83.3 mL/s (5 L/min)",
+        "time step (s)": dt,
         "cycles simulated": N_CYCLES,
         "period (s)": PERIOD,
         "samples in last cycle": len(last_times),
@@ -174,6 +179,8 @@ def main(case, out, view=None):
         "last cycle": {
             "peak inlet flow (mL/s)": max(h["inlet flow (mL/s)"] for h in hist3),
             "mean inlet flow (mL/s)": float(np.mean([h["inlet flow (mL/s)"] for h in hist3])),
+            "min inlet flow (mL/s)": min(h["inlet flow (mL/s)"] for h in hist3),
+            "largest inflow-outflow mismatch (mL/s)": max(abs(h["inlet flow (mL/s)"] - h["outlet flow (mL/s)"]) for h in hist3),
             "max inlet pressure (Pa)": max(h["inlet pressure (Pa)"] for h in hist3),
             "min inlet pressure (Pa)": min(h["inlet pressure (Pa)"] for h in hist3),
             "peak area-mean WSS (Pa)": max(h["mean WSS (Pa)"] for h in hist3),

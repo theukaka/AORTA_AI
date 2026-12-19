@@ -1,0 +1,23 @@
+quantity (last heartbeat),Simplified waveform (first run),Published waveform,change,change (%)
+peak inlet flow (mL/s),349.07,499.92,150.9,43.22
+mean inlet flow (mL/s),83.257,83.333,0.07617,0.09
+max inlet pressure (Pa),2444.6,4351.6,1907,78.01
+min inlet pressure (Pa),-2426.4,-3253.6,-827.2,-34.09
+peak area-mean WSS (Pa),4.7513,8.0362,3.285,69.14
+max WSS anywhere (Pa),96.12,152.91,56.79,59.08
+whole wall: mean TAWSS (Pa),1.5514,1.963,0.4116,26.53
+whole wall: mean OSI,0.18903,0.20558,0.01655,8.75
+whole wall: area with TAWSS < 0.4 Pa (%),6.4998,0.53405,-5.966,-91.78
+whole wall: area with OSI > 0.2 (%),40.683,48.42,7.737,19.02
+inlet third: mean TAWSS (Pa),1.3343,1.7061,0.3718,27.86
+inlet third: mean OSI,0.18982,0.209,0.01918,10.11
+inlet third: area with TAWSS < 0.4 Pa (%),9.7943,0.80454,-8.99,-91.79
+inlet third: area with OSI > 0.2 (%),42.129,50.005,7.876,18.69
+middle third: mean TAWSS (Pa),1.8297,2.3268,0.4971,27.17
+middle third: mean OSI,0.19748,0.2069,0.009421,4.77
+middle third: area with TAWSS < 0.4 Pa (%),0,0,0,
+middle third: area with OSI > 0.2 (%),39.678,49.812,10.13,25.54
+outlet third: mean TAWSS (Pa),2.0837,2.5689,0.4852,23.28
+outlet third: mean OSI,0.18048,0.1932,0.01272,7.05
+outlet third: area with TAWSS < 0.4 Pa (%),0.016625,0.0020704,-0.01455,-87.55
+outlet third: area with OSI > 0.2 (%),36.541,42.134,5.593,15.31

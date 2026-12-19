@@ -1,0 +1,95 @@
+{
+ "waveform": "stevens: Stevens, Lakin & Goetz, Math. Biosci. 182 (2003) 201-211, n = 13, phi = 0.3099 rad, peak/mean = 6; period 0.8 s (75 bpm), mean 83.3 mL/s (5 L/min)",
+ "time step (s)": 0.0005,
+ "cycles simulated": 3,
+ "period (s)": 0.8,
+ "samples in last cycle": 80,
+ "periodicity": {
+  "inlet pressure (Pa)": {
+   "max change cycle 2 -> 3, % of cycle-3 peak": 0.10110840785118858
+  },
+  "mean WSS (Pa)": {
+   "max change cycle 2 -> 3, % of cycle-3 peak": 0.6905904714197194
+  }
+ },
+ "last cycle": {
+  "peak inlet flow (mL/s)": 499.92201505999134,
+  "mean inlet flow (mL/s)": 83.3333333332218,
+  "min inlet flow (mL/s)": -46.74850466900026,
+  "largest inflow-outflow mismatch (mL/s)": 6.9073367967575905e-06,
+  "max inlet pressure (Pa)": 4351.601695963589,
+  "min inlet pressure (Pa)": -3253.5819914708013,
+  "peak area-mean WSS (Pa)": 8.036235606941563,
+  "max WSS anywhere (Pa)": 152.90649481919203
+ },
+ "biomarkers": {
+  "whole wall": {
+   "wall area (cm2)": 235.67966268350847,
+   "TAWSS (Pa)": {
+    "mean": 1.963034688150317,
+    "p5": 0.5113779501365666,
+    "median": 1.8841962135939885,
+    "p95": 3.7991864703085563
+   },
+   "OSI": {
+    "mean": 0.20557948339056373,
+    "p5": 0.05103428879979055,
+    "median": 0.1957017929967863,
+    "p95": 0.38815409231106623
+   },
+   "area with TAWSS < 0.4 Pa (%)": 0.5340536601616902,
+   "area with OSI > 0.2 (%)": 48.41985279221459
+  },
+  "inlet third": {
+   "wall area (cm2)": 156.32484793183775,
+   "TAWSS (Pa)": {
+    "mean": 1.7061101181816085,
+    "p5": 0.48654400228665173,
+    "median": 1.3701868008673277,
+    "p95": 3.8048471167269597
+   },
+   "OSI": {
+    "mean": 0.2089990217917169,
+    "p5": 0.054456284462613413,
+    "median": 0.20005750796167437,
+    "p95": 0.3835034236645953
+   },
+   "area with TAWSS < 0.4 Pa (%)": 0.8045360681196931,
+   "area with OSI > 0.2 (%)": 50.00498161146062
+  },
+  "middle third": {
+   "wall area (cm2)": 32.69304117596621,
+   "TAWSS (Pa)": {
+    "mean": 2.326845919353439,
+    "p5": 1.5122974699929679,
+    "median": 2.267971018390035,
+    "p95": 3.3990489179477903
+   },
+   "OSI": {
+    "mean": 0.20690329455322204,
+    "p5": 0.05489174202638397,
+    "median": 0.19963650558719298,
+    "p95": 0.3981642791619023
+   },
+   "area with TAWSS < 0.4 Pa (%)": 0.0,
+   "area with OSI > 0.2 (%)": 49.81183899546235
+  },
+  "outlet third": {
+   "wall area (cm2)": 46.66177357570453,
+   "TAWSS (Pa)": {
+    "mean": 2.5688753281860754,
+    "p5": 1.4975838036959899,
+    "median": 2.3853286673717706,
+    "p95": 4.236740265803451
+   },
+   "OSI": {
+    "mean": 0.19319593709286786,
+    "p5": 0.041744613484045734,
+    "median": 0.1772957009090681,
+    "p95": 0.3953010121871966
+   },
+   "area with TAWSS < 0.4 Pa (%)": 0.002070388026588112,
+   "area with OSI > 0.2 (%)": 42.134123352370054
+  }
+ }
+}

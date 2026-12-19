@@ -5,7 +5,9 @@
 | Simulation | Status |
 |---|---|
 | Steady flow | Finished; compared with the ANSYS Fluent report |
-| **Transient pulsatile flow** | **First result (preliminary)**: idealised heartbeat, one mesh, one time step |
+| Transient pulsatile flow, idealised heartbeat | First result (preliminary); replaced by the next one |
+| **Transient pulsatile flow, published heartbeat** | **Finished**: 3 heartbeats, with TAWSS and OSI |
+| Time-step check | Finished: averages change by less than 0.5% with half the time step |
 
 ## 1. Steady flow: comparison with ANSYS Fluent
 
@@ -24,7 +26,7 @@ These values stopped changing (pressure still drifted by about 0.1%), but the re
 
 ## 2. Pulsatile flow: first result
 
-> **Preliminary.** These are first values, to show that the method works. They should not be used as final or patient-specific results.
+> **Preliminary.** These are first values, to show that the method works. They should not be used as final or patient-specific results. Use section 3 instead.
 
 | Setting | Value |
 |---|---|
@@ -51,30 +53,123 @@ The regions are equal thirds of the straight line from inlet to outlet, so the u
 ![OSI](results_pulsatile/osi.png)
 ![Flow, pressure and wall shear stress over three heartbeats](results_pulsatile/pulse_history.png)
 
-### Limitations
+### Limitations of this first result
 
 - The inlet waveform is idealised. It is not a published or patient-measured profile, and its sudden stop at the end of systole causes a sharp pressure dip of about −2.4 kPa.
 - The model has no arch branches, so all the flow leaves through the descending aorta. This overestimates flow and wall shear stress there.
 - The flow is assumed laminar, although the outlet Reynolds number reaches about 7,000 at peak flow.
 - Walls are rigid and the outlet pressure is fixed at 0 Pa, so pressures are relative to the outlet and are not blood pressures.
-- The effect of mesh size and time step on the pulsatile results has not been checked.
+- The effect of mesh size on the pulsatile results has not been checked. The time step was checked later, in section 4.
 
 ### Next steps
 
-- [ ] Rerun with a documented physiological waveform.
-- [ ] Check time-step sensitivity.
+- [x] Rerun with a documented physiological waveform (section 3).
+- [x] Check time-step sensitivity (section 4).
 
-## 3. Files
+## 3. Pulsatile flow: published waveform
+
+**These are the pulsatile results to use.** They replace the first result above.
+
+| Setting | Value |
+|---|---|
+| Inlet flow | Model of flow into the ascending aorta by Stevens, Lakin and Goetz (2003), healthy adult at rest |
+| Heart rate and flow | 75 bpm, mean 5 L/min, peak 500 mL/s, short backflow of 47 mL/s at most |
+| Time | 3 heartbeats of 0.8 s, time step 0.0005 s |
+| TAWSS, OSI, RRT | Computed over the 3rd heartbeat, 80 samples |
+
+| Region | TAWSS mean (Pa) | OSI mean | Wall area with TAWSS < 0.4 Pa | Wall area with OSI > 0.2 |
+|---|---:|---:|---:|---:|
+| Whole wall | 1.96 | 0.21 | 0.5% | 48.4% |
+| Upper part: ascending aorta, arch, top of descending | 1.71 | 0.21 | 0.8% | 50.0% |
+| Middle of descending aorta | 2.33 | 0.21 | 0.0% | 49.8% |
+| Lower descending aorta | 2.57 | 0.19 | 0.002% | 42.1% |
+
+Over the heartbeat, the mean wall shear stress peaks at 8.04 Pa, the highest value anywhere is 153 Pa, and the inlet pressure goes from −3,254 to +4,352 Pa relative to the outlet.
+
+**Effect of the waveform.** With the same mean flow, the published waveform gives a 27% higher mean TAWSS and a 9% higher mean OSI than the idealised one. The wall area with TAWSS below 0.4 Pa falls from 6.5% to 0.5%, so the first result should not be used for that. Details are in `results_waveform_comparison/`.
+
+**Video:** [heartbeat_video.mp4](results_published/heartbeat_video.mp4) shows the 3rd heartbeat in 5x slow motion, repeated three times.
+
+![TAWSS, published waveform](results_published/tawss.png)
+![OSI, published waveform](results_published/osi.png)
+![The two waveforms compared](results_waveform_comparison/comparison.png)
+
+**Waveform source.** S.A. Stevens, W.D. Lakin, W. Goetz, *A differentiable, periodic function for pulsatile cardiac output based on heart rate and stroke volume*, Math. Biosci. 182 (2003) 201–211, [doi:10.1016/S0025-5564(02)00200-6](https://doi.org/10.1016/S0025-5564(02)00200-6). The exponent n = 13 and the peak of 6 times the mean flow follow A. Brault, L. Dumas, D. Lucor, [arXiv:1606.06556](https://arxiv.org/abs/1606.06556), section 2.2.1. The formula was taken from the second paper; check it against the original before citing it.
+
+## 4. Time-step and periodicity check
+
+The published-waveform run was repeated with half the time step.
+
+| Quantity (3rd heartbeat) | 0.0005 s | 0.00025 s | Change |
+|---|---:|---:|---:|
+| Maximum inlet pressure (Pa) | 4,352 | 4,358 | +0.2% |
+| Peak mean wall shear stress (Pa) | 8.036 | 8.030 | −0.1% |
+| Maximum wall shear stress (Pa) | 152.9 | 155.5 | +1.7% |
+| Mean TAWSS (Pa) | 1.963 | 1.964 | +0.04% |
+| Mean OSI | 0.2056 | 0.2063 | +0.3% |
+| Wall area with TAWSS < 0.4 Pa | 0.53% | 0.54% | +0.01 points |
+| Wall area with OSI > 0.2 | 48.4% | 48.0% | −0.4 points |
+
+- **Averages** do not depend on the time step in practice, so 0.0005 s is small enough for them.
+- **Single points on the wall** are less certain. Face by face, TAWSS differs by 3.7% and OSI by 8.2% on average, and 7.2% of the wall changes side of the OSI = 0.2 limit.
+- **Periodicity:** the 2nd and 3rd heartbeats agree within 0.7% of the peak (0.9% with half the time step), compared at 16 moments for inlet pressure and mean wall shear stress.
+
+![Time-step check](results_timestep_check/comparison.png)
+
+## 5. Fluent and OpenFOAM together
+
+The Fluent study is steady, so only the steady runs can be compared directly (section 1). Both show high and low wall shear stress in the same places.
+
+![Fluent steady, OpenFOAM steady and OpenFOAM TAWSS](results_fluent_comparison/fluent_vs_openfoam_wss.png)
+
+The steady case (0.2 m/s at the inlet, 11.6 L/min) has more than twice the mean flow of the heartbeat (5 L/min). Similar averages for the steady wall shear stress (2.15 Pa) and TAWSS (1.96 Pa) are therefore not a validation of the pulsatile run.
+
+## 6. Settings used
+
+Read back from the case files of the finished runs.
+
+| | Steady | Pulsatile |
+|---|---|---|
+| Solver | simpleFoam | pimpleFoam, 2 outer and 2 pressure corrections per step |
+| Mesh | 4 mm, 428,462 cells | Same |
+| Flow model | Laminar, incompressible | Same |
+| Density | 1060 kg/m³ | Same |
+| Viscosity | 0.0035 Pa·s (kinematic 3.3019 × 10⁻⁶ m²/s) | Same |
+| Inlet | 0.2 m/s normal to the inlet | Uniform velocity from the flow waveform |
+| Outlet | 0 Pa; any returning flow enters at zero velocity | Same |
+| Wall | Rigid, no slip | Same |
+| Time scheme | Steady | Second-order backward, fixed step |
+| Convection | Second-order upwind (linearUpwind) | Same |
+| Gradients and diffusion | Linear, with limited non-orthogonal correction (0.5) | Same |
+| Stopped at | 3,000 iterations | 2.4 s |
+| Highest Courant number | Not applicable | 19 (0.0005 s), 9.5 (0.00025 s) |
+
+The Fluent settings are in section 2 of the [Fluent report](../documentation/Aortic_CFD_Mesh_Sensitivity_Report_EN.pdf). They were not checked again in the Fluent case file.
+
+## 7. Limitations of the pulsatile results
+
+- The waveform is a general model for healthy adults, not a measurement from this patient.
+- The model has no arch branches, so all the flow leaves through the descending aorta. This overestimates flow and wall shear stress there.
+- The flow is assumed laminar, although the outlet Reynolds number reaches about 10,000 at peak flow.
+- Walls are rigid and the outlet pressure is fixed at 0 Pa, so pressures are relative to the outlet and are not blood pressures.
+- Only the 4 mm mesh was used, so the effect of mesh size on the pulsatile results is not known.
+- The effect of geometric uncertainty (expert and AI segmentations) has not been studied.
+
+## 8. Files
 
 | Folder | Contents |
 |---|---|
 | `results_steady/` | Figures, final values, history and residuals of the steady run |
-| `results_pulsatile/` | Figures, video, final values, history, heartbeat comparison and inlet waveform (`inflow`, time in s and flow in m³/s) |
+| `results_pulsatile/` | First result, idealised waveform: figures, video, final values, history, heartbeat comparison and inlet waveform (`inflow`, time in s and flow in m³/s) |
+| `results_published/` | The same for the published waveform |
+| `results_timestep_check/` | Both time steps compared; `half_step/` has the values of the run with half the time step |
+| `results_waveform_comparison/` | Idealised and published waveforms compared |
+| `results_fluent_comparison/` | Fluent and OpenFOAM compared |
 | `scripts/` | Mesh conversion, case setup, run, post-processing, figures and ParaView views |
 
 The full flow fields (several GB) and solver logs are not included.
 
-## 4. Running it again
+## 9. Running it again
 
 This was run on Windows 11 with Ubuntu 24.04 under WSL, in a system named `aorta-openfoam` with the `openfoam` and `python3-numpy` packages installed, on 8 processor cores. The figures use [uv](https://docs.astral.sh/uv/) and the 3D views use ParaView 6.2. In PowerShell, from `scripts/`:
 
@@ -92,4 +187,18 @@ uv run pulse_figures.py results_pulse
 paraview --script=paraview_pulse.py
 ```
 
-`fresh` deletes the previous run of that case. The pulsatile run takes about 1.8 hours on a 10-core laptop (Intel i7-13620H).
+Published waveform, then the same with half the time step, then the comparison:
+
+```powershell
+.\wsl.ps1 run_pulse.sh 1.6 0.05 fresh pulse_stevens stevens 0.0005
+.\wsl.ps1 run_pulse.sh 2.4 0.01 - pulse_stevens stevens 0.0005
+.\wsl.ps1 post_pulse.sh pulse_stevens results_pulse_stevens pulse_view_stevens
+uv run pulse_figures.py results_pulse_stevens 15
+
+.\wsl.ps1 run_pulse.sh 1.6 0.05 fresh pulse_stevens_dt2 stevens 0.00025
+.\wsl.ps1 run_pulse.sh 2.4 0.01 - pulse_stevens_dt2 stevens 0.00025
+.\wsl.ps1 post_pulse.sh pulse_stevens_dt2 results_pulse_stevens_dt2 -
+uv run compare_pulse.py results_pulse_stevens "0.5 ms" results_pulse_stevens_dt2 "0.25 ms" results_timestep_check
+```
+
+`fresh` deletes the previous run of that case. A pulsatile run takes about 1.8 hours, or 3.3 hours with half the time step, on a 10-core laptop (Intel i7-13620H).

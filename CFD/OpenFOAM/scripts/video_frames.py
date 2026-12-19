@@ -1,5 +1,6 @@
 """Render each saved time of the 3rd heartbeat: wall shear stress and a speed slice.
-  pvpython video_frames.py <frames folder>      (run from openfoam_run)
+  pvpython video_frames.py <frames folder> [view folder=pulse_view] [WSS max=10] [speed max=1.5]
+  (run from openfoam_run)
 """
 import json
 import os
@@ -8,8 +9,11 @@ import sys
 from paraview.simple import *
 
 out = sys.argv[1]
+vfolder = sys.argv[2] if len(sys.argv) > 2 else "pulse_view"
+wmax = float(sys.argv[3]) if len(sys.argv) > 3 else 10
+umax = float(sys.argv[4]) if len(sys.argv) > 4 else 1.5
 os.makedirs(out, exist_ok=True)
-CASE = os.path.abspath(os.path.join("pulse_view", "pulse.foam"))
+CASE = os.path.abspath(os.path.join(vfolder, "pulse.foam"))
 
 
 def reader(region, arrays):
@@ -49,8 +53,8 @@ sl.SliceType = "Plane"
 sl.SliceType.Origin = [0.010, 0, 0]
 sl.SliceType.Normal = [1, 0, 0]
 
-v1, lut1 = scene_view(wall, "WSS", 0, 10)
-v2, lut2 = scene_view(sl, "U", 0, 1.5, "Magnitude")
+v1, lut1 = scene_view(wall, "WSS", 0, wmax)
+v2, lut2 = scene_view(sl, "U", 0, umax, "Magnitude")
 for i, t in enumerate(times):
     for v, name in ((v1, "wss"), (v2, "speed")):
         v.ViewTime = t

@@ -52,10 +52,10 @@ The coarse mesh will not be pursued. The fine mesh (4 mm) has been selected as t
 - [x] Three mesh resolutions investigated.
 - [x] Steady-state convergence assessed.
 - [x] Fine mesh selected for subsequent simulations.
-- [ ] Verify and document final solver settings, material properties and boundary conditions.
-- [ ] Perform transient pulsatile CFD simulation.
-- [ ] Assess time-step sensitivity and periodic convergence.
-- [ ] Extract WSS, TAWSS and OSI.
+- [x] Verify and document final solver settings, material properties and boundary conditions. ([OpenFOAM settings](CFD/OpenFOAM/README.md#6-settings-used))
+- [x] Perform transient pulsatile CFD simulation. ([with OpenFOAM](CFD/OpenFOAM/README.md#3-pulsatile-flow-published-waveform))
+- [x] Assess time-step sensitivity and periodic convergence. ([with OpenFOAM](CFD/OpenFOAM/README.md#4-time-step-and-periodicity-check))
+- [x] Extract WSS, TAWSS and OSI. ([with OpenFOAM](CFD/OpenFOAM/README.md#3-pulsatile-flow-published-waveform))
 - [ ] Investigate geometric uncertainty and its impact on biomarkers.
 - [ ] Finalize technical documentation.
 

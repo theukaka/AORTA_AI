@@ -1,0 +1,7 @@
+quantity,ANSYS Fluent steady (report),OpenFOAM steady,difference (%),OpenFOAM heartbeat (published waveform)
+flow (L/min),11.59,11.59,0.0,5.0 mean / 30.0 peak
+inlet pressure (Pa),397.244,400.232,0.75,-3254 to 4352
+mean WSS (Pa),2.14677,2.07102,-3.53,TAWSS 1.963 / peak 8.036
+maximum WSS (Pa),31.6969,31.8937,0.62,152.9
+minimum WSS (Pa),0.000707,0.003032,329,not compared
+OSI,not available (steady),not available (steady),,mean 0.206
