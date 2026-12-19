@@ -1,4 +1,4 @@
-# OpenFOAM simulations of the 4 mm aorta mesh
+# OpenFOAM simulations of the aorta
 
 **Everything in this folder was done with OpenFOAM (v1912), not ANSYS Fluent.** It is separate from the ANSYS files in the rest of the repository, and none of those files were changed.
 
@@ -8,6 +8,9 @@
 | Transient pulsatile flow, idealised heartbeat | First result (preliminary); replaced by the next one |
 | **Transient pulsatile flow, published heartbeat** | **Finished**: 3 heartbeats, with TAWSS and OSI |
 | Time-step check | Finished: averages change by less than 0.5% with half the time step |
+| Geometric uncertainty, expert and AI segmentations | Finished: the AI outline is 7% wider and gives 21% less TAWSS |
+
+**To confirm:** the study model is 1 mm smaller all round than the expert segmentation it comes from ([section 6](#6-geometric-uncertainty-expert-and-ai-segmentations)).
 
 ## 1. Steady flow: comparison with ANSYS Fluent
 
@@ -124,9 +127,79 @@ The Fluent study is steady, so only the steady runs can be compared directly (se
 
 The steady case (0.2 m/s at the inlet, 11.6 L/min) has more than twice the mean flow of the heartbeat (5 L/min). Similar averages for the steady wall shear stress (2.15 Pa) and TAWSS (1.96 Pa) are therefore not a validation of the pulsatile run.
 
-## 6. Settings used
+## 6. Geometric uncertainty: expert and AI segmentations
 
-Read back from the case files of the finished runs.
+**Question:** how much do the biomarkers change when the aorta is outlined by an AI tool instead of an expert?
+
+No AI segmentation existed, so one was made from the same CT scan (D1) with [TotalSegmentator](https://github.com/wasserth/TotalSegmentator) 2.18.0, used as it comes, with no training or manual correction. Both segmentations then went through the same steps: same smoothing, same inlet and outlet planes, same mesh settings (520,518 cells for the expert, 558,458 for the AI) and the same published heartbeat as section 3.
+
+![Both segmentations on the CT scan](results_geometry/ct_overlay.png)
+
+### Difference in shape
+
+| AI compared with expert | Value |
+|---|---:|
+| Overlap (Dice, 1 = identical) | 0.92 |
+| Mean distance between the walls | 0.86 mm |
+| 95% Hausdorff distance | 1.72 mm |
+| Largest distance (Hausdorff) | 3.17 mm |
+| Mean diameter | +7.0% |
+| Volume | 203 instead of 182 cm³ |
+
+The AI outline is about 0.8 mm further out all round, about one pixel of the scan (0.71 mm).
+
+![Diameter along the aorta](results_geometry/diameters.png)
+
+### Difference in the biomarkers
+
+| Whole wall, 3rd heartbeat | Expert | AI | AI compared with expert |
+|---|---:|---:|---:|
+| Mean TAWSS (Pa) | 1.66 | 1.31 | −21% |
+| Mean OSI | 0.213 | 0.228 | +7% |
+| Wall area with TAWSS < 0.4 Pa | 2.2% | 3.9% | +1.8 points |
+| Wall area with OSI > 0.2 | 53.3% | 58.1% | +4.7 points |
+| Peak mean wall shear stress (Pa) | 6.78 | 5.47 | −19% |
+| Maximum inlet pressure (Pa) | 3,461 | 2,859 | −17% |
+
+- **TAWSS is very sensitive to the outline.** A 7% wider vessel gives 21% less TAWSS. This is close to the 18% expected from the diameter alone, because wall shear stress varies roughly with 1/diameter³ at the same flow.
+- **Mean OSI changes less,** but its pattern moves. Point by point, TAWSS differs by 29% and OSI by 33% of the expert mean, and the areas with OSI above 0.2 overlap by 74% (Dice).
+- **A good overlap score is not enough.** A Dice of 0.92 still leaves a 21% error on TAWSS.
+
+![TAWSS and OSI on the three shapes](results_geometry/shape_maps.png)
+
+### The study model is 1 mm smaller than the expert segmentation
+
+The wall of the 4 mm mesh used in the Fluent study, and in sections 1 to 5, lies 1.0 mm inside the expert segmentation (`CFD/Geometry/D1_Segment_1.stl`) all the way round. Its outlet is 19.3 mm wide instead of about 22 mm. The reason is not documented. It could be a 1 mm wall thickness removed when the blood volume was prepared, and **this should be confirmed**.
+
+| Whole wall, 3rd heartbeat | Expert, full size | Study model (section 3) | Study model compared with expert |
+|---|---:|---:|---:|
+| Mean TAWSS (Pa) | 1.66 | 1.96 | +18% |
+| Mean OSI | 0.213 | 0.206 | −3% |
+| Wall area with TAWSS < 0.4 Pa | 2.2% | 0.5% | −1.6 points |
+| Wall area with OSI > 0.2 | 53.3% | 48.4% | −4.9 points |
+
+These two runs also use different types of mesh, so the +18% is not caused by the shape alone.
+
+### How far to trust this
+
+The study model was rebuilt with the new steps and run with the steady flow of section 1:
+
+| Steady flow | Rebuilt model | Fluent (report) | Difference |
+|---|---:|---:|---:|
+| Inlet pressure (Pa) | 414.0 | 397.2 | +4.2% |
+| Mean wall shear stress (Pa) | 2.167 | 2.147 | +0.9% |
+| Maximum wall shear stress (Pa) | 15.2 | 31.7 | −52% |
+
+- Averages are reproduced within about 5%, so the 21% change in TAWSS is well above the error of the method. The 7% change in mean OSI is closer to it.
+- Single-point maximums depend on the mesh and the smoothing and are not used.
+- On the new mesh, the steady forces balance within 10% of the wall shear force, against 0.6% on the study mesh. Wall shear stress is therefore less precise on the new meshes.
+- The scan slices are 3 mm apart, which leaves small ripples on both new walls. They are visible in the TAWSS maps.
+- One patient, one AI tool and one expert outline were compared. The result shows how sensitive the biomarkers are, not the typical error of AI segmentation.
+- Both runs had stable averages: the 2nd and 3rd heartbeats agree within 0.9% of the peak. The time step was not checked again on these meshes.
+
+## 7. Settings used
+
+Read back from the case files of the runs in sections 1 to 4. The runs of section 6 use the pulsatile settings with their own meshes; their highest Courant number was 3.5.
 
 | | Steady | Pulsatile |
 |---|---|---|
@@ -146,16 +219,16 @@ Read back from the case files of the finished runs.
 
 The Fluent settings are in section 2 of the [Fluent report](../documentation/Aortic_CFD_Mesh_Sensitivity_Report_EN.pdf). They were not checked again in the Fluent case file.
 
-## 7. Limitations of the pulsatile results
+## 8. Limitations of the pulsatile results
 
 - The waveform is a general model for healthy adults, not a measurement from this patient.
 - The model has no arch branches, so all the flow leaves through the descending aorta. This overestimates flow and wall shear stress there.
 - The flow is assumed laminar, although the outlet Reynolds number reaches about 10,000 at peak flow.
 - Walls are rigid and the outlet pressure is fixed at 0 Pa, so pressures are relative to the outlet and are not blood pressures.
 - Only the 4 mm mesh was used, so the effect of mesh size on the pulsatile results is not known.
-- The effect of geometric uncertainty (expert and AI segmentations) has not been studied.
+- The shape matters a lot: an outline 0.8 mm further out lowers the mean TAWSS by 21%, and the study model is itself 1 mm smaller than the expert segmentation (section 6).
 
-## 8. Files
+## 9. Files
 
 | Folder | Contents |
 |---|---|
@@ -165,11 +238,12 @@ The Fluent settings are in section 2 of the [Fluent report](../documentation/Aor
 | `results_timestep_check/` | Both time steps compared; `half_step/` has the values of the run with half the time step |
 | `results_waveform_comparison/` | Idealised and published waveforms compared |
 | `results_fluent_comparison/` | Fluent and OpenFOAM compared |
+| `results_geometry/` | AI segmentation, shape differences, biomarkers on both shapes, and the check of the method (`rebuild_check.json`) |
 | `scripts/` | Mesh conversion, case setup, run, post-processing, figures and ParaView views |
 
 The full flow fields (several GB) and solver logs are not included.
 
-## 9. Running it again
+## 10. Running it again
 
 This was run on Windows 11 with Ubuntu 24.04 under WSL, in a system named `aorta-openfoam` with the `openfoam` and `python3-numpy` packages installed, on 8 processor cores. The figures use [uv](https://docs.astral.sh/uv/) and the 3D views use ParaView 6.2. In PowerShell, from `scripts/`:
 
@@ -199,6 +273,26 @@ uv run pulse_figures.py results_pulse_stevens 15
 .\wsl.ps1 run_pulse.sh 2.4 0.01 - pulse_stevens_dt2 stevens 0.00025
 .\wsl.ps1 post_pulse.sh pulse_stevens_dt2 results_pulse_stevens_dt2 -
 uv run compare_pulse.py results_pulse_stevens "0.5 ms" results_pulse_stevens_dt2 "0.25 ms" results_timestep_check
+```
+
+Geometric uncertainty. The first two commands make the AI segmentation again; `results_geometry/` already has it.
+
+```powershell
+uv run scan_to_nifti.py ../../../data/D1/D1.nrrd scan.nii.gz
+uvx --python 3.12 --with torch==2.8.0 TotalSegmentator -i scan.nii.gz -o segmentation -rs aorta -d cpu
+
+uv run make_surface.py ../../../data/D1/D1.seg.nrrd geometry/expert
+uv run make_surface.py ../../../data/D1/D1.seg.nrrd geometry/expert_inset1 1
+uv run make_surface.py ../results_geometry/ai_segmentation_aorta.nii.gz geometry/ai
+uv run geometry_compare.py ../../../data/D1/D1.seg.nrrd ../results_geometry/ai_segmentation_aorta.nii.gz geometry results_geometry
+
+.\wsl.ps1 make_hexmesh.sh expert mesh_expert 1.1
+.\wsl.ps1 make_hexmesh.sh ai mesh_ai 1.1
+.\wsl.ps1 make_hexmesh.sh expert_inset1 mesh_expert_inset1 1.1
+.\wsl.ps1 run_steady_mesh.sh mesh_expert_inset1 800
+.\wsl.ps1 run_shape.sh expert
+.\wsl.ps1 run_shape.sh ai
+uv run compare_shapes.py results_shape_expert results_shape_ai results_pulse_stevens results_geometry
 ```
 
 `fresh` deletes the previous run of that case. A pulsatile run takes about 1.8 hours, or 3.3 hours with half the time step, on a 10-core laptop (Intel i7-13620H).

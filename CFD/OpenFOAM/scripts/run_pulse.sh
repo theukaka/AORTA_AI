@@ -1,12 +1,12 @@
 #!/bin/bash
 # Run a pulsatile case.
-# usage: bash run_pulse.sh <end time s> <write interval s> [fresh|-] [case name] [waveform] [time step s]
+# usage: bash run_pulse.sh <end time s> <write interval s> [fresh|-] [case name] [waveform] [time step s] [mesh case=aorta]
 here="$(cd "$(dirname "$0")" && pwd)"
-end="${1:-2.4}"; wi="${2:-0.1}"; name="${4:-pulse}"; wave="${5:-half-sine}"; dt="${6:-0.0005}"
+end="${1:-2.4}"; wi="${2:-0.1}"; name="${4:-pulse}"; wave="${5:-half-sine}"; dt="${6:-0.0005}"; mesh="${7:-aorta}"
 case=/home/foam/$name
 if [ "$3" = fresh ]; then
     rm -rf "$case"; mkdir -p "$case/constant"
-    cp -r /home/foam/aorta/constant/polyMesh "$case/constant/"
+    cp -r "/home/foam/$mesh/constant/polyMesh" "$case/constant/"
 fi
 python3 "$here/make_pulsatile.py" "$case" "$wi" "$wave" "$dt" || exit 1
 sed -i "s/^endTime .*/endTime         $end;/" "$case/system/controlDict"

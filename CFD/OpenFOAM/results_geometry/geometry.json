@@ -1,0 +1,52 @@
+{
+ "Dice overlap of the segmentations, studied height": 0.9218634126609587,
+ "expert": {
+  "source": "D1.seg.nrrd",
+  "inset (mm)": 0.0,
+  "volume (cm3)": 182.2832367683199,
+  "wall area (cm2)": 249.780978207436,
+  "closed": true,
+  "inlet area (mm2)": 1144.29945946466,
+  "inlet diameter (mm)": 38.17024132500968,
+  "outlet area (mm2)": 381.9026015127302,
+  "outlet diameter (mm)": 22.05115630716999
+ },
+ "ai": {
+  "source": "ai_segmentation_aorta.nii.gz",
+  "inset (mm)": 0.0,
+  "volume (cm3)": 202.89436372867866,
+  "wall area (cm2)": 263.99729262416196,
+  "closed": true,
+  "inlet area (mm2)": 1257.0986643793517,
+  "inlet diameter (mm)": 40.00734596447941,
+  "outlet area (mm2)": 436.96995744402307,
+  "outlet diameter (mm)": 23.587442202981045
+ },
+ "expert_inset1": {
+  "source": "D1.seg.nrrd",
+  "inset (mm)": 1.0,
+  "volume (cm3)": 158.5125601703996,
+  "wall area (cm2)": 231.9534781093162,
+  "closed": true,
+  "inlet area (mm2)": 1017.6549087316259,
+  "inlet diameter (mm)": 35.996089686116726,
+  "outlet area (mm2)": 313.39883259676196,
+  "outlet diameter (mm)": 19.975780008200747
+ },
+ "ai compared with expert": {
+  "mean signed distance (mm, + = larger)": 0.8012210906117727,
+  "mean distance (mm)": 0.8570195465132948,
+  "95% Hausdorff distance (mm)": 1.7168536531500853,
+  "Hausdorff distance (mm)": 3.1711681737921986,
+  "mean diameter difference (%)": 7.013754241189818,
+  "wall shear stress change expected from diameter^-3 (%)": -17.937649205657934
+ },
+ "expert_inset1 compared with expert": {
+  "mean signed distance (mm, + = larger)": -0.9807289681515632,
+  "mean distance (mm)": 0.9809876562459315,
+  "95% Hausdorff distance (mm)": 1.078646435887332,
+  "Hausdorff distance (mm)": 1.3067654595091278,
+  "mean diameter difference (%)": -7.537100886577397,
+  "wall shear stress change expected from diameter^-3 (%)": 26.693366578258072
+ }
+}

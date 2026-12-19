@@ -30,7 +30,7 @@ REPORT = {
 
 def read_list(raw, pos, dtype, width):
     """Binary OpenFOAM list starting at raw[pos]: 'N\\n(' bytes ')'."""
-    m = re.compile(rb"\s*(\d+)\s*\(").match(raw, pos)
+    m = re.compile(rb"(?:\s|//[^\n]*\n)*(\d+)\s*\(").match(raw, pos)
     n = int(m.group(1))
     start = m.end()
     size = np.dtype(dtype).itemsize * width * n

@@ -1,0 +1,30 @@
+{
+ "AI against expert, point by point": {
+  "wall used (%)": 100.0,
+  "TAWSS": {
+   "mean |difference|": 0.48065993714331956,
+   "mean |difference|, % of expert mean": 28.940706637599412,
+   "correlation": 0.7464830954516585
+  },
+  "OSI": {
+   "mean |difference|": 0.0701626876687299,
+   "mean |difference|, % of expert mean": 32.968263798390886,
+   "correlation": 0.5818022538208435
+  },
+  "overlap (Dice) of the areas with OSI > 0.2": 0.7444920947129654
+ },
+ "study model against expert, point by point": {
+  "wall used (%)": 99.93980473106772,
+  "TAWSS": {
+   "mean |difference|": 0.4079104174249902,
+   "mean |difference|, % of expert mean": 24.555072151583147,
+   "correlation": 0.8771470223165742
+  },
+  "OSI": {
+   "mean |difference|": 0.06063227832233415,
+   "mean |difference|, % of expert mean": 28.489581775427,
+   "correlation": 0.6926240335137368
+  },
+  "overlap (Dice) of the areas with OSI > 0.2": 0.7670904711457244
+ }
+}
