@@ -131,7 +131,7 @@ The steady case (0.2 m/s at the inlet, 11.6 L/min) has more than twice the mean 
 
 ## 6. Geometric uncertainty: expert and AI segmentations
 
-**Question:** how much do the biomarkers change when the aorta is outlined by an AI tool instead of an expert?
+**Question:** how much do the biomarkers change when the aorta is outlined by an AI tool instead of the expert segmentation? "Expert" means the reference segmentation supplied with the scan, which its authors describe as semi-automatic.
 
 No AI segmentation existed, so one was made from the same CT scan (D1) with [TotalSegmentator](https://github.com/wasserth/TotalSegmentator) 2.18.0, used as it comes, with no training or manual correction. Both segmentations then went through the same steps: same smoothing, same inlet and outlet planes, same mesh settings (520,518 cells for the expert, 558,458 for the AI) and the same published heartbeat as section 3.
 
